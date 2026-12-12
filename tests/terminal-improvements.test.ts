@@ -111,7 +111,12 @@ test("real native PTY handles UTF-8, ANSI and an explicit submitted line", async
     () => manager.read(terminal.id).output.includes("ACK:héllo —✓😀"),
     "native PTY receives submitted Unicode",
   );
-  assert.doesNotMatch(manager.read(terminal.id).output, /\u001b|�/);
+  const output = manager.read(terminal.id).output;
+  assert.doesNotMatch(output, /\u001b/);
+  // Older ConPTY (Windows 10, Server 2022) draws the echoed emoji as U+FFFD itself;
+  // what the program wrote back must still arrive intact.
+  const writtenByProgram = output.slice(output.indexOf("ACK:"));
+  assert.doesNotMatch(writtenByProgram, /�/);
   assert.match(
     manager.read(terminal.id, 20_000, { stripAnsi: false }).output,
     /\u001b/,

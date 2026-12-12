@@ -63,19 +63,19 @@
     "postinstall": "node scripts/prepare-native-pty.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/node": "2.0.0",
-    "@modelcontextprotocol/server": "2.0.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
     "chokidar": "5.0.0",
     "express": "5.2.1",
     "http-proxy": "1.18.1",
-    "ws": "8.21.3",
-    "zod": "4.4.3"
+    "ws": "8.23.2",
+    "zod": "4.6.7"
   },
   "optionalDependencies": {
     "node-pty": "1.1.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.0.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/ext-apps": "1.7.5",
     "@modelcontextprotocol/sdk": "1.30.0",
     "@playwright/test": "1.63.0",

@@ -255,7 +255,7 @@ export class OpenVscodeRuntime {
       .slice(0, 8);
     const destination = path.join(
       extensionsDir,
-      `flujo.mcp-vscode-0.2.4-${workspaceHash}`, // x-release-please-version
+      `flujo.mcp-vscode-0.2.5-${workspaceHash}`, // x-release-please-version
     );
     await cp(source, destination, { recursive: true, force: true });
   }
